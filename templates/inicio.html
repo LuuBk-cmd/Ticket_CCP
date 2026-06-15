@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero-header">
+  <nav class="topbar">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="Camiones Chinos Perú" class="brand-logo">
+      <div>
+        <span class="brand-title">Mesa de Ayuda TI</span>
+        <span class="brand-subtitle">Camiones Chinos Perú</span>
+      </div>
+    </div>
+    <a class="admin-top-button" href="{{ url_for('login') }}">Acceso administrador</a>
+  </nav>
+
+  <section class="hero-content">
+    <div class="status-pill">Sistema en modo de prueba</div>
+    <h1>Soporte técnico para Camiones Chinos Perú</h1>
+    <p>
+      Este sistema de ticket de incidencias se encuentra en etapa de prueba para mejorar la atención,
+      seguimiento y solución de solicitudes internas de la empresa.
+    </p>
+  </section>
+</header>
+
+<main class="home-main single-card-layout">
+  <section class="ticket-card glass-card">
+    <div class="card-icon">✉</div>
+    <h2>Enviar incidencia</h2>
+    <p>Registra tu solicitud de TI de forma rápida. Adjunta evidencia y recibirás la confirmación del ticket.</p>
+    <a class="primary-button" href="{{ url_for('usuario') }}">➤ Crear nuevo ticket</a>
+  </section>
+</main>
+
+<footer class="footer">
+  © 2026 Camiones Chinos Perú · Mesa de Ayuda TI · Versión de prueba
+</footer>
+{% endblock %}

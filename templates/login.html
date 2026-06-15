@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="login-page">
+  <a class="back-link" href="{{ url_for('inicio') }}">← Volver al inicio</a>
+  <section class="login-card glass-card">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Camiones Chinos Perú" class="login-logo">
+    <div class="card-icon shield">▣</div>
+    <h1>Acceso administrador</h1>
+    <p>Ingresa tus credenciales para gestionar las incidencias registradas.</p>
+
+    {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+
+    <form method="POST" class="login-form">
+      <label>Usuario</label>
+      <input type="text" name="usuario" placeholder="Usuario administrador" required autocomplete="username">
+      <label>Clave</label>
+      <input type="password" name="clave" placeholder="Contraseña" required autocomplete="current-password">
+      <button class="primary-button" type="submit">🔒 Ingresar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

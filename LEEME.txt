@@ -1,0 +1,9 @@
+Mesa de Ayuda TI - Camiones Chinos Perú
+
+Versión unida con el diseño nuevo y lista para Render.
+
+Accesos por defecto:
+Usuario: Admin
+Clave: 123456
+
+Cambia la clave en Render usando la variable ADMIN_PASS.

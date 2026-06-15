@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-shell">
+  <div class="mini-header">
+    <div class="mini-brand"><img src="{{ url_for('static', filename='logo.png') }}" alt="Logo"><span>Panel administrador</span></div>
+    <a class="action-link" href="{{ url_for('logout') }}">Cerrar sesión</a>
+  </div>
+  <section class="panel">
+    <div class="toolbar">
+      <div>
+        <h1>Tickets de incidencias</h1>
+        <p style="color:#60708a;margin-top:-8px">Gestión de solicitudes recibidas.</p>
+      </div>
+      <div class="filter">
+        <a class="{{ 'active' if not estado else '' }}" href="{{ url_for('admin') }}">Todos</a>
+        <a class="{{ 'active' if estado=='Pendiente' else '' }}" href="{{ url_for('admin', estado='Pendiente') }}">Pendiente</a>
+        <a class="{{ 'active' if estado=='En proceso' else '' }}" href="{{ url_for('admin', estado='En proceso') }}">En proceso</a>
+        <a class="{{ 'active' if estado=='Resuelto' else '' }}" href="{{ url_for('admin', estado='Resuelto') }}">Resuelto</a>
+      </div>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    <div class="table-wrap">
+      <table class="tickets-table">
+        <thead><tr><th>ID</th><th>Fecha</th><th>Solicitante</th><th>Asunto</th><th>Prioridad</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+        {% for t in tickets %}
+          <tr>
+            <td>#{{ t.id }}</td><td>{{ t.creado_en }}</td><td>{{ t.nombres }}<br><small>{{ t.correo }}</small></td><td>{{ t.asunto }}</td><td>{{ t.prioridad }}</td><td><span class="badge {{ t.estado|replace(' ', '-') }}">{{ t.estado }}</span></td><td><a class="action-link" href="{{ url_for('detalle', ticket_id=t.id) }}">Ver</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7">No hay tickets registrados.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+PASOS PARA SUBIR A RENDER
+
+1. Sube esta carpeta TICKET_WEB_RENDER_READY a GitHub.
+2. En Render: New + > Web Service > conecta el repositorio.
+3. Configura:
+   Build Command: pip install -r requirements.txt
+   Start Command: gunicorn app:app
+4. Variables de entorno recomendadas:
+   SECRET_KEY=una_clave_larga_segura
+   ADMIN_USER=Admin
+   ADMIN_PASS=tu_clave_segura
+
+Opcional para envío de correos:
+   SMTP_HOST=s2.creativaperu.com
+   SMTP_PORT=465
+   SMTP_USER=soporte@camioneschinosperu.pe
+   SMTP_PASS=tu_clave_del_correo
+   MAIL_FROM=soporte@camioneschinosperu.pe
+
+NOTA IMPORTANTE:
+En Render Free, SQLite y la carpeta uploads pueden perder datos si el servicio se reinicia o redeploya.
+Para producción conviene usar PostgreSQL y almacenamiento externo para archivos.

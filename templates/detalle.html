@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back-link" href="{{ url_for('admin') }}">← Panel</a>
+<div class="page-shell">
+  <section class="panel">
+    <h1>Ticket #{{ ticket.id }}</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    <div class="detail-grid">
+      <div class="detail-box"><strong>Solicitante</strong>{{ ticket.nombres }}</div>
+      <div class="detail-box"><strong>Correo</strong>{{ ticket.correo }}</div>
+      <div class="detail-box"><strong>Teléfono</strong>{{ ticket.telefono or '-' }}</div>
+      <div class="detail-box"><strong>Usuario</strong>{{ ticket.usuario or '-' }}</div>
+      <div class="detail-box"><strong>Área</strong>{{ ticket.area or '-' }}</div>
+      <div class="detail-box"><strong>Prioridad</strong>{{ ticket.prioridad }}</div>
+      <div class="detail-box"><strong>Fecha</strong>{{ ticket.creado_en }}</div>
+      <div class="detail-box"><strong>Estado</strong><span class="badge {{ ticket.estado|replace(' ', '-') }}">{{ ticket.estado }}</span></div>
+      <div class="detail-box field-full"><strong>Asunto</strong>{{ ticket.asunto }}</div>
+      <div class="detail-box field-full"><strong>Descripción</strong>{{ ticket.descripcion }}</div>
+      <div class="detail-box field-full"><strong>Archivo adjunto</strong>{% if ticket.archivo %}<a class="action-link" href="{{ url_for('uploads', filename=ticket.archivo) }}" target="_blank">Abrir archivo</a>{% else %}Sin archivo{% endif %}</div>
+    </div>
+    <form method="post" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+      <div class="field" style="min-width:220px"><label>Cambiar estado</label><select name="estado"><option {{ 'selected' if ticket.estado=='Pendiente' else '' }}>Pendiente</option><option {{ 'selected' if ticket.estado=='En proceso' else '' }}>En proceso</option><option {{ 'selected' if ticket.estado=='Resuelto' else '' }}>Resuelto</option></select></div>
+      <button class="primary-button" style="width:auto;padding:0 22px" type="submit">Guardar cambios</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

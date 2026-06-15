@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back-link" href="{{ url_for('inicio') }}">← Inicio</a>
+<div class="page-shell">
+  <div class="mini-header">
+    <div class="mini-brand"><img src="{{ url_for('static', filename='logo.png') }}" alt="Logo"><span>Registrar incidencia TI</span></div>
+  </div>
+  <section class="panel">
+    <h1>Enviar incidencia</h1>
+    <p style="color:#60708a">Completa los datos para que el área de TI pueda atender tu solicitud.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    <form method="post" enctype="multipart/form-data" class="form-grid">
+      <div class="field"><label>Nombres y apellidos *</label><input name="nombres" required></div>
+      <div class="field"><label>Correo *</label><input type="email" name="correo" required></div>
+      <div class="field"><label>Teléfono</label><input name="telefono" maxlength="9" pattern="[0-9]{9}" placeholder="9 dígitos"><div class="help">Solo números, máximo 9 dígitos.</div></div>
+      <div class="field"><label>Usuario</label><input name="usuario" placeholder="Usuario de red o equipo"></div>
+      <div class="field"><label>Área</label><input name="area" placeholder="Ejemplo: Ventas, Almacén, RRHH"></div>
+      <div class="field"><label>Prioridad</label><select name="prioridad"><option>Baja</option><option selected>Media</option><option>Alta</option><option>Urgente</option></select></div>
+      <div class="field field-full"><label>Asunto *</label><input name="asunto" required placeholder="Resumen del problema"></div>
+      <div class="field field-full"><label>Descripción *</label><textarea name="descripcion" required placeholder="Describe el inconveniente con el mayor detalle posible"></textarea></div>
+      <div class="field field-full"><label>Adjuntar foto o documento</label><input type="file" name="archivo"><div class="help">Formatos permitidos: imagen, PDF, Office, TXT, ZIP o RAR. Máximo 16 MB.</div></div>
+      <div class="field field-full"><button class="primary-button" type="submit">➤ Registrar ticket</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}
